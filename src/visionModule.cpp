@@ -493,3 +493,16 @@ RCPP_MODULE(methods_Objdetect) {
   function("_faceDetectorYN", &_faceDetectorYN, List::create(_["image"], _["model"],
     _["config"], _["scoreThreshold"], _["nmsThreshold"], _["topK"]), "");
 }
+
+#include "dnn.h"
+RCPP_EXPOSED_CLASS(Net)
+RCPP_MODULE(class_Net) {
+
+  Rcpp::class_<Net>("Net")
+    .constructor<std::string, std::string, std::string>()
+    .method("empty", &Net::empty)
+    .method("getLayerNames", &Net::getLayerNames)
+    .method("setInput", &Net::setInput)
+    .method("forward", &Net::forward)
+  ;
+}
