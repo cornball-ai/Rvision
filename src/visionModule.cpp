@@ -487,3 +487,9 @@ RCPP_MODULE(methods_Calib3d) {
     _["map2"], _["interpolation"], _["borderMode"], _["borderColor"],
     _["target"]), "");
 }
+
+#include "objdetect.h"
+RCPP_MODULE(methods_Objdetect) {
+  function("_faceDetectorYN", &_faceDetectorYN, List::create(_["image"], _["model"],
+    _["config"], _["scoreThreshold"], _["nmsThreshold"], _["topK"]), "");
+}
